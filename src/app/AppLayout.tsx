@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router';
-import { motion } from 'motion/react';
+import { motion, MotionConfig } from 'motion/react';
 import {
   HomeIcon,
   CompanionIcon,
@@ -95,6 +95,7 @@ export function AppLayout() {
   }, [handleGlobalKeyDown]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="auri-shell">
       <a href="#main-content" className="auri-sr-only">
         Skip to content
@@ -280,5 +281,6 @@ export function AppLayout() {
         </nav>
       ) : null}
     </div>
+    </MotionConfig>
   );
 }

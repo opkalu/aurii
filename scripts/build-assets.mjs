@@ -35,17 +35,28 @@ async function copyFonts() {
   console.log(`Copied self-hosted Latin fonts (${(totalBytes / 1024).toFixed(1)} KB total)`);
 }
 
+async function collectSvgs(dir) {
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const results = [];
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...(await collectSvgs(full)));
+    } else if (entry.name.endsWith('.svg')) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
 async function optimizeSvgs() {
   const svgPaths = [
-    'public/favicon.svg',
-    'public/assets/shared/auri-mark.svg',
-    'public/assets/shared/auri-wordmark.svg',
-    'public/assets/shared/icon-monochrome.svg',
-    'public/assets/companion/nyri-design-sheet.svg',
+    path.join(root, 'public', 'favicon.svg'),
+    ...(await collectSvgs(path.join(root, 'public', 'assets'))),
   ];
 
-  for (const rel of svgPaths) {
-    const fullPath = path.join(root, rel);
+  for (const fullPath of svgPaths) {
+    const rel = path.relative(root, fullPath);
     const raw = await fs.readFile(fullPath, 'utf8');
     const result = optimize(raw, {
       path: fullPath,

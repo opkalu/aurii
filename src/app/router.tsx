@@ -1,10 +1,51 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
-import { AppLayout } from './AppLayout';
+import { RequireAuth } from '@/features/auth';
 
 const routes: RouteObject[] = [
   {
+    path: '/auth/sign-in',
+    lazy: async () => {
+      const { SignInPage } = await import('@/features/auth/pages');
+      return { Component: SignInPage };
+    },
+  },
+  {
+    path: '/auth/sign-up',
+    lazy: async () => {
+      const { SignUpPage } = await import('@/features/auth/pages');
+      return { Component: SignUpPage };
+    },
+  },
+  {
+    path: '/auth/callback',
+    lazy: async () => {
+      const { AuthCallbackPage } = await import('@/features/auth/pages');
+      return { Component: AuthCallbackPage };
+    },
+  },
+  ...(import.meta.env.DEV
+    ? [
+        {
+          path: '/dev/icons',
+          lazy: async () => {
+            const { DevIconsPage } = await import('./DevIconsPage');
+            return { Component: DevIconsPage };
+          },
+        },
+      ]
+    : []),
+  {
     path: '/',
-    Component: AppLayout,
+    lazy: async () => {
+      const { AppLayout } = await import('./AppLayout');
+      return {
+        Component: () => (
+          <RequireAuth>
+            <AppLayout />
+          </RequireAuth>
+        ),
+      };
+    },
     children: [
       {
         index: true,
@@ -83,17 +124,6 @@ const routes: RouteObject[] = [
           return { Component: ProfilePage };
         },
       },
-      ...(import.meta.env.DEV
-        ? [
-            {
-              path: 'dev/icons',
-              lazy: async () => {
-                const { DevIconsPage } = await import('./DevIconsPage');
-                return { Component: DevIconsPage };
-              },
-            },
-          ]
-        : []),
     ],
   },
 ];

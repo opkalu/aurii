@@ -1,12 +1,12 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MotionConfig } from 'motion/react';
 import { type ReactNode, useState } from 'react';
+import { AuthProvider } from '@/features/auth';
 
 interface AppProvidersProps {
   children: ReactNode;
 }
 
-/** Provides React Query caching and reduced-motion-aware Motion configuration. */
+/** Provides React Query caching and Auth session state. */
 export function AppProviders({ children }: AppProvidersProps) {
   const [queryClient] = useState(
     () =>
@@ -24,7 +24,7 @@ export function AppProviders({ children }: AppProvidersProps) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      <AuthProvider>{children}</AuthProvider>
     </QueryClientProvider>
   );
 }

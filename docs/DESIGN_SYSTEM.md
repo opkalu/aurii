@@ -45,6 +45,6 @@ Calculated directly from sRGB relative luminance against Section 4.1 hex values:
 | Sanctuary | 3 environments + 24+ placement items | Layered SVG | Not started (Phase 4) |
 | Memories & Achievements | 10+ memory vignettes, 20+ category badges | SVG | Not started (Phases 4–5) |
 | Play art | Original Chess set & boards, card back/faces/table, 3 minigames | SVG | Not started (Phase 6) |
-| Empty states & Avatars | 8+ spot illustrations, 12+ default avatars | SVG | Not started (Phases 2–3) |
-| Custom icons (`src/shared/icons/`) | 23 Phase 1 icons (5 nav outlined+filled + 18 Everyday/UI) | React SVG components | Complete (Phase 1); remaining icons added as features land |
+| Empty states & Avatars | 3 empty-state spots (`empty-rituals`, `empty-tasks`, `empty-offline`), 12 default SVG avatars | SVG | Partial (Phase 2 avatars + 3 empty states Complete; remaining 5+ empty states in Phases 3–6) |
+| Custom icons (`src/shared/icons/`) | 38 icons (5 nav outlined+filled + 33 Everyday/UI) | React SVG components | Partial (38 icons Complete; remaining Play/Companion icons added as features land) |
 | Audio | Procedural Web Audio soundscapes & UI cues | Web Audio API | Not started (Phases 3–6) |

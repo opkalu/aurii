@@ -49,6 +49,13 @@
     "source": "authored-svg"
   },
   {
+    "id": "companion.nyri.resting",
+    "path": "/assets/companion/nyri-resting.svg",
+    "alt": "Nyri resting peacefully in neutral pose",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
     "id": "everyday.overview.hero",
     "path": "/assets/everyday/overview/hero-1280.avif",
     "sizes": [640, 1280],
@@ -56,5 +63,38 @@
     "alt": "A wooden windowsill at morning with a stoneware tea mug, potted herb plant, brass desk clock, and open linen notebook",
     "status": "final",
     "source": "authored-svg"
-  }
+  },
+  {
+    "id": "empty.rituals",
+    "path": "/assets/empty/empty-rituals.svg",
+    "alt": "An empty ceramic bowl beside a fresh sage leaf sprig",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "empty.tasks",
+    "path": "/assets/empty/empty-tasks.svg",
+    "alt": "A clean planning sheet waiting for today's tasks",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "empty.offline",
+    "path": "/assets/empty/empty-offline.svg",
+    "alt": "A resting cloud emblem indicating offline status",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  { "id": "avatar.moss-sprout", "path": "/assets/avatars/moss-sprout.svg", "alt": "Moss sprout avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.hearth-lantern", "path": "/assets/avatars/hearth-lantern.svg", "alt": "Hearth lantern avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.river-pebble", "path": "/assets/avatars/river-pebble.svg", "alt": "River pebble avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.pine-cone", "path": "/assets/avatars/pine-cone.svg", "alt": "Pine cone avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.night-owl", "path": "/assets/avatars/night-owl.svg", "alt": "Night owl avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.field-fox", "path": "/assets/avatars/field-fox.svg", "alt": "Field fox avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.teacup-steam", "path": "/assets/avatars/teacup-steam.svg", "alt": "Teacup steam avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.crescent-hill", "path": "/assets/avatars/crescent-hill.svg", "alt": "Crescent hill avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.pressed-fern", "path": "/assets/avatars/pressed-fern.svg", "alt": "Pressed fern avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.compass-rose", "path": "/assets/avatars/compass-rose.svg", "alt": "Compass rose avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.acorn-cap", "path": "/assets/avatars/acorn-cap.svg", "alt": "Acorn cap avatar", "status": "final", "source": "authored-svg" },
+  { "id": "avatar.nyri-badge", "path": "/assets/avatars/nyri-badge.svg", "alt": "Nyri badge avatar", "status": "final", "source": "authored-svg" }
 ]
