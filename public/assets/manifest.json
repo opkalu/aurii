@@ -1,0 +1,60 @@
+[
+  {
+    "id": "brand.wordmark",
+    "path": "/assets/shared/auri-wordmark.svg",
+    "alt": "AURI serif wordmark",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "brand.mark",
+    "path": "/assets/shared/auri-mark.svg",
+    "alt": "AURI hearth arch and leaf crest symbol",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "brand.icon.192",
+    "path": "/assets/shared/icon-192.png",
+    "alt": "AURI 192px app icon",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "brand.icon.512",
+    "path": "/assets/shared/icon-512.png",
+    "alt": "AURI 512px app icon",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "brand.icon.monochrome",
+    "path": "/assets/shared/icon-monochrome.svg",
+    "alt": "AURI monochrome app icon",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "brand.apple.touch",
+    "path": "/assets/shared/apple-touch-icon.png",
+    "alt": "AURI Apple touch icon",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "companion.nyri.design-sheet",
+    "path": "/assets/companion/nyri-design-sheet.svg",
+    "alt": "Nyri character design sheet showing front view, three-quarter view, anchor points, scale tests, and seven expressions",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "everyday.overview.hero",
+    "path": "/assets/everyday/overview/hero-1280.avif",
+    "sizes": [640, 1280],
+    "formats": ["avif", "webp"],
+    "alt": "A wooden windowsill at morning with a stoneware tea mug, potted herb plant, brass desk clock, and open linen notebook",
+    "status": "final",
+    "source": "authored-svg"
+  }
+]

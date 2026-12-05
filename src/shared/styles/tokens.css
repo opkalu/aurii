@@ -1,0 +1,109 @@
+/* AURI Design System Tokens — Earthy Cozy Modern Fantasy
+ * Purple is strictly banned across all palette and semantic tokens.
+ * Components must consume semantic tokens only.
+ */
+
+:root {
+  /* Raw Palette */
+  --palette-ivory: #F7F2E8;
+  --palette-cream: #EFE6D2;
+  --palette-parchment: #E6D9BC;
+  --palette-beige: #D6C7A8;
+  --palette-stone: #A89C88;
+  --palette-forest: #2F4A36;
+  --palette-sage: #8FA382;
+  --palette-moss: #5E6B3A;
+  --palette-olive: #7A7A45;
+  --palette-sienna: #A4532F;
+  --palette-amber: #C08A3E;
+  --palette-brick: #9A3B2E;
+  --palette-charcoal: #2B2925;
+  --palette-bark: #4A3326;
+  --palette-ink-muted: #5C5348;
+
+  /* Semantic Surfaces */
+  --surface-base: var(--palette-ivory);
+  --surface-raised: var(--palette-cream);
+  --surface-sunken: var(--palette-parchment);
+  --surface-disabled: var(--palette-beige);
+
+  /* Semantic Text */
+  --text-primary: var(--palette-charcoal);
+  --text-heading: var(--palette-bark);
+  --text-secondary: var(--palette-ink-muted);
+  --text-on-accent: var(--palette-ivory);
+  --text-danger: var(--palette-brick);
+  --text-success: var(--palette-moss);
+
+  /* Semantic Borders & Focus */
+  --border-subtle: var(--palette-beige);
+  --border-strong: var(--palette-stone);
+  --focus-ring-color: var(--palette-forest);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Semantic Accents & Pillars */
+  --accent-primary: var(--palette-forest);
+  --accent-primary-soft: var(--palette-sage);
+  --accent-companion: var(--palette-forest);
+  --accent-companion-fill: var(--palette-sage);
+  --accent-everyday: var(--palette-olive);
+  --accent-sparks: var(--palette-amber);
+  --accent-play: var(--palette-sienna);
+  --accent-play-deep: var(--palette-bark);
+
+  /* Semantic States */
+  --state-success: var(--palette-moss);
+  --state-warning: var(--palette-amber);
+  --state-danger: var(--palette-brick);
+
+  /* Typography */
+  --font-serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', 'Instrument Sans', system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: 3rem;
+
+  --leading-body: 1.5;
+  --leading-heading: 1.2;
+
+  /* Spacing (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-round: 9999px;
+
+  /* Depth (tonal layering preferred; single soft shadow for floating elements) */
+  --shadow-floating: 0 8px 24px -6px rgba(43, 41, 37, 0.14), 0 2px 6px -1px rgba(43, 41, 37, 0.06);
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 340ms;
+
+  /* Layout */
+  --nav-mobile-height: 64px;
+  --sidebar-width: 248px;
+  --sidebar-rail-width: 72px;
+  --measure-reading: 720px;
+  --measure-dashboard: 1280px;
+}

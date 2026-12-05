@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <!-- Soft upper-left morning sunlight gradient -->
+    <linearGradient id="morningSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F2E8"/>
+      <stop offset="55%" stop-color="#EFE6D2"/>
+      <stop offset="100%" stop-color="#D6C7A8"/>
+    </linearGradient>
+    <linearGradient id="sunBeam" x1="0.1" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#F7F2E8" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="#C08A3E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#C08A3E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sillWood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DFCFAF"/>
+      <stop offset="100%" stop-color="#C3AC88"/>
+    </linearGradient>
+    <linearGradient id="sillEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A7E5C"/>
+      <stop offset="100%" stop-color="#4A3326"/>
+    </linearGradient>
+    <linearGradient id="terracotta" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#BD6942"/>
+      <stop offset="65%" stop-color="#A4532F"/>
+      <stop offset="100%" stop-color="#7C3C20"/>
+    </linearGradient>
+    <linearGradient id="stonewareMug" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#F7F2E8"/>
+      <stop offset="60%" stop-color="#E6D9BC"/>
+      <stop offset="100%" stop-color="#B9AA92"/>
+    </linearGradient>
+    <linearGradient id="brassRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DFB164"/>
+      <stop offset="50%" stop-color="#C08A3E"/>
+      <stop offset="100%" stop-color="#8A5F24"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Layer 1: Room wall & window opening -->
+  <rect width="1280" height="720" fill="#E6D9BC"/>
+  <!-- Window exterior sky -->
+  <rect x="110" y="36" width="1060" height="444" fill="url(#morningSky)"/>
+
+  <!-- Layer 2: Distant garden hills (atmospheric fade) -->
+  <path d="M110 340c180-48 340-18 520-52 170-32 340-26 540 18v174H110z" fill="#CBD2BE" opacity="0.65"/>
+  <path d="M110 385c210-42 420-8 620-44 160-28 310-12 440 16v123H110z" fill="#8FA382" opacity="0.58"/>
+
+  <!-- Layer 3: Midground outside shrubs & hanging leaves -->
+  <path d="M110 420c90-54 195-36 270-72 80-38 170-12 245 20 85 36 165-28 265-42 105-15 190 22 280 54v100H110z" fill="#5E6B3A" opacity="0.72"/>
+  <path d="M140 36c12 46 42 84 84 108M190 36c6 34 26 68 58 88" fill="none" stroke="#2F4A36" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <path d="M178 96c-14 6-22 18-18 28 12 2 24-8 18-28z" fill="#5E6B3A" opacity="0.7"/>
+  <path d="M222 132c16-4 28 6 26 18-14 6-26-4-26-18z" fill="#8FA382" opacity="0.75"/>
+  <path d="M1030 36c-18 52-50 86-98 112" fill="none" stroke="#2F4A36" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <path d="M980 108c16 4 24 16 18 28-14 2-24-8-18-28z" fill="#5E6B3A" opacity="0.65"/>
+
+  <!-- Window timber frame & panes -->
+  <rect x="92" y="20" width="1096" height="464" fill="none" stroke="#4A3326" stroke-width="36"/>
+  <rect x="110" y="36" width="1060" height="444" fill="none" stroke="#7A5B44" stroke-width="8"/>
+  <!-- Mullions -->
+  <rect x="456" y="36" width="16" height="444" fill="#5C4231"/>
+  <rect x="808" y="36" width="16" height="444" fill="#5C4231"/>
+  <rect x="110" y="236" width="1060" height="14" fill="#5C4231"/>
+
+  <!-- Diagonal morning sunbeam -->
+  <polygon points="118,44 680,44 1060,640 240,640" fill="url(#sunBeam)"/>
+
+  <!-- Layer 4: Wooden windowsill -->
+  <polygon points="48,476 1232,476 1280,664 0,664" fill="url(#sillWood)"/>
+  <!-- Warm sunlight patch across center-right of sill -->
+  <polygon points="220,484 740,484 940,648 310,648" fill="#F7F2E8" opacity="0.34"/>
+  <!-- Wood grain lines -->
+  <path d="M60 528c260-8 580 6 1120-4M30 596c340 6 720-8 1210 4" fill="none" stroke="#A89C88" stroke-width="1.5" opacity="0.45"/>
+  <!-- Sill front bevel & wall below -->
+  <rect x="0" y="664" width="1280" height="24" fill="url(#sillEdge)"/>
+  <rect x="0" y="688" width="1280" height="32" fill="#D6C7A8"/>
+
+  <!-- Layer 5: Objects on the sill (cast shadows go lower-right from upper-left light) -->
+
+  <!-- 1. Terracotta herb plant (left) -->
+  <g transform="translate(148, 250)">
+    <!-- Cast shadow -->
+    <ellipse cx="145" cy="272" rx="92" ry="18" fill="#4A3326" opacity="0.2"/>
+    <!-- Terracotta saucer -->
+    <ellipse cx="96" cy="264" rx="64" ry="13" fill="#7C3C20"/>
+    <ellipse cx="96" cy="259" rx="60" ry="11" fill="#A4532F"/>
+    <!-- Pot body -->
+    <path d="M40 144h112l-16 112c-2 8-18 14-40 14s-38-6-40-14z" fill="url(#terracotta)" stroke="#4A3326" stroke-width="2.5"/>
+    <!-- Pot rim -->
+    <path d="M32 132c0-7 28-12 64-12s64 5 64 12v18c0 7-28 12-64 12s-64-5-64-12z" fill="#B8623B" stroke="#4A3326" stroke-width="2.5"/>
+    <ellipse cx="96" cy="132" rx="56" ry="9" fill="#4A3326"/>
+    <!-- Stems & leaves (sage/forest/olive) -->
+    <path d="M84 134c-12-46-32-78-52-104M96 134c0-54 6-94 18-122M108 134c20-40 44-68 68-86" fill="none" stroke="#2F4A36" stroke-width="4" stroke-linecap="round"/>
+    <path d="M52 84c-24-12-36-4-32 10 14 10 30 4 32-10z" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M76 58c-22-18-38-12-34 6 12 14 28 8 34-6z" fill="#8FA382" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M98 70c22-18 40-12 34 6-14 14-28 8-34-6z" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M114 28c16-24 34-22 34-4-10 18-24 18-34 4z" fill="#8FA382" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M144 68c24-12 40-2 32 14-16 10-30 2-32-14z" fill="#7A7A45" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M62 114c-22 2-34 14-24 26 16 4 28-8 24-26z" fill="#7A7A45" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M126 108c22 0 36 12 26 24-16 4-28-8-26-24z" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2"/>
+  </g>
+
+  <!-- 2. Open linen-bound notebook & wooden pencil (center-left) -->
+  <g transform="translate(362, 466)">
+    <!-- Cast shadow -->
+    <polygon points="18,128 310,128 358,154 44,154" fill="#4A3326" opacity="0.22"/>
+    <!-- Linen cover edge -->
+    <polygon points="0,34 150,18 308,34 334,132 152,138 16,132" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Left open page -->
+    <path d="M12 30c44-10 100-12 140 2l2 96c-42-8-94-8-132 2z" fill="#F7F2E8" stroke="#A89C88" stroke-width="2"/>
+    <!-- Right open page -->
+    <path d="M152 32c44-14 98-12 142-2l18 100c-44-10-104-10-158-2z" fill="#EFE6D2" stroke="#A89C88" stroke-width="2"/>
+    <!-- Spine shadow & bookmark ribbon -->
+    <path d="M152 32l2 96" stroke="#A89C88" stroke-width="2.5"/>
+    <path d="M153 128l8 36-10-6-8 8 6-38z" fill="#A4532F"/>
+    <!-- Subtle ruled lines (no text) -->
+    <path d="M36 56c34-5 66-5 94-1M36 74c34-5 66-5 94-1M36 92c34-5 66-5 94-1M174 56c34-4 66-4 94 0M174 74c34-4 66-4 94 0M174 92c34-4 66-4 94 0" fill="none" stroke="#D6C7A8" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Wooden pencil across page -->
+    <g transform="translate(198, 20) rotate(24)">
+      <rect x="0" y="0" width="128" height="10" rx="2" fill="#C08A3E" stroke="#4A3326" stroke-width="1.8"/>
+      <polygon points="128,0 144,5 128,10" fill="#EFE6D2" stroke="#4A3326" stroke-width="1.6"/>
+      <polygon points="139,3.4 144,5 139,6.6" fill="#2B2925"/>
+      <rect x="-10" y="0" width="10" height="10" rx="2" fill="#A4532F" stroke="#4A3326" stroke-width="1.6"/>
+    </g>
+  </g>
+
+  <!-- 3. Stoneware ceramic mug of warm tea (center-right) -->
+  <g transform="translate(744, 424)">
+    <!-- Cast shadow -->
+    <ellipse cx="88" cy="144" rx="68" ry="15" fill="#4A3326" opacity="0.22"/>
+    <!-- Handle -->
+    <path d="M116 46c26 0 36 16 34 36-2 18-16 28-36 26" fill="none" stroke="#E6D9BC" stroke-width="14" stroke-linecap="round"/>
+    <path d="M116 46c26 0 36 16 34 36-2 18-16 28-36 26" fill="none" stroke="#4A3326" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Mug body -->
+    <path d="M14 32h104l-6 94c-2 14-22 22-46 22s-44-8-46-22z" fill="url(#stonewareMug)" stroke="#4A3326" stroke-width="2.5"/>
+    <!-- Warm terracotta glaze band at base -->
+    <path d="M19 102c18 8 76 8 94 0l-1 24c-2 14-22 22-46 22s-44-8-46-22z" fill="#A4532F" opacity="0.82"/>
+    <!-- Rim & tea surface -->
+    <ellipse cx="66" cy="32" rx="52" ry="13" fill="#F7F2E8" stroke="#4A3326" stroke-width="2.5"/>
+    <ellipse cx="66" cy="34" rx="44" ry="9" fill="#8C5828"/>
+    <ellipse cx="60" cy="33" rx="24" ry="4" fill="#C08A3E" opacity="0.45"/>
+    <!-- Gentle steam wisps -->
+    <path d="M52 14c-8-14 8-24 0-38M76 10c-6-12 8-22 2-36" fill="none" stroke="#F7F2E8" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+  </g>
+
+  <!-- 4. Small brass-and-wood analog desk clock (right) -->
+  <g transform="translate(946, 376)">
+    <!-- Cast shadow -->
+    <ellipse cx="106" cy="184" rx="76" ry="15" fill="#4A3326" opacity="0.22"/>
+    <!-- Wooden stand feet -->
+    <path d="M40 164l-10 18h20l8-14M128 164l10 18h-20l-8-14" fill="#4A3326"/>
+    <!-- Outer wood/brass casing -->
+    <circle cx="84" cy="94" r="78" fill="#5C4231" stroke="#4A3326" stroke-width="3"/>
+    <circle cx="84" cy="94" r="68" fill="url(#brassRim)" stroke="#4A3326" stroke-width="2"/>
+    <!-- Cream dial -->
+    <circle cx="84" cy="94" r="56" fill="#F7F2E8" stroke="#4A3326" stroke-width="2"/>
+    <!-- Hour tick marks -->
+    <g stroke="#4A3326" stroke-width="2.5" stroke-linecap="round">
+      <line x1="84" y1="45" x2="84" y2="53"/>
+      <line x1="84" y1="135" x2="84" y2="143"/>
+      <line x1="35" y1="94" x2="43" y2="94"/>
+      <line x1="125" y1="94" x2="133" y2="94"/>
+      <line x1="50" y1="60" x2="55" y2="65"/>
+      <line x1="118" y1="60" x2="113" y2="65"/>
+      <line x1="50" y1="128" x2="55" y2="123"/>
+      <line x1="118" y1="128" x2="113" y2="123"/>
+    </g>
+    <!-- Hands showing calm morning hour (8:10) -->
+    <line x1="84" y1="94" x2="58" y2="108" stroke="#2B2925" stroke-width="4.5" stroke-linecap="round"/>
+    <line x1="84" y1="94" x2="116" y2="72" stroke="#2B2925" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="84" cy="94" r="5" fill="#A4532F"/>
+    <!-- Top brass loop -->
+    <path d="M72 16a12 12 0 0 1 24 0" fill="none" stroke="#C08A3E" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
