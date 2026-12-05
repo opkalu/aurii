@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="plannerWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F2E8"/>
+      <stop offset="100%" stop-color="#E6D9BC"/>
+    </linearGradient>
+    <linearGradient id="plannerDesk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6C7A8"/>
+      <stop offset="100%" stop-color="#B9AA92"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#plannerWall)"/>
+  <polygon points="0,430 1280,430 1280,720 0,720" fill="url(#plannerDesk)"/>
+  <line x1="0" y1="430" x2="1280" y2="430" stroke="#A89C88" stroke-width="3"/>
+
+  <!-- Cork / linen pinboard in background -->
+  <rect x="190" y="64" width="900" height="328" rx="12" fill="#EFE6D2" stroke="#4A3326" stroke-width="6"/>
+  <!-- Weekly planner card pinned left -->
+  <g transform="translate(248, 102)">
+    <rect x="0" y="0" width="320" height="248" rx="6" fill="#F7F2E8" stroke="#A89C88" stroke-width="2"/>
+    <rect x="0" y="0" width="320" height="44" rx="6" fill="#7A7A45"/>
+    <circle cx="160" cy="14" r="7" fill="#A4532F"/>
+    <path d="M28 84h264M28 124h264M28 164h264M28 204h200" stroke="#D6C7A8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="44" cy="84" r="6" fill="#5E6B3A"/>
+    <circle cx="44" cy="124" r="6" fill="#5E6B3A"/>
+    <circle cx="44" cy="164" r="6" fill="#C08A3E"/>
+  </g>
+
+  <!-- Pressed leaf note card pinned right -->
+  <g transform="translate(656, 114)">
+    <rect x="0" y="0" width="364" height="226" rx="6" fill="#F7F2E8" stroke="#A89C88" stroke-width="2"/>
+    <circle cx="182" cy="16" r="7" fill="#C08A3E"/>
+    <rect x="34" y="54" width="132" height="132" rx="8" fill="#EFE6D2" stroke="#D6C7A8" stroke-width="2"/>
+    <path d="M100 164V76" stroke="#2F4A36" stroke-width="3" stroke-linecap="round"/>
+    <path d="M100 130c-22-6-32-18-24-28 16 2 24 12 24 28z" fill="#8FA382" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M100 112c22-6 32-18 24-28-16 2-24 12-24 28z" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M196 74h132M196 112h110M196 150h124" stroke="#A89C88" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Wooden desk tray, brass clips, & pocket notebook (foreground) -->
+  <g transform="translate(332, 464)">
+    <ellipse cx="308" cy="164" rx="284" ry="20" fill="#4A3326" opacity="0.18"/>
+    <rect x="44" y="34" width="318" height="122" rx="10" fill="#4A3326"/>
+    <rect x="58" y="24" width="290" height="118" rx="8" fill="#F7F2E8" stroke="#A89C88" stroke-width="2"/>
+    <path d="M90 62h226M90 94h184" stroke="#D6C7A8" stroke-width="3" stroke-linecap="round"/>
+    <!-- Brass compass -->
+    <circle cx="484" cy="92" r="54" fill="#C08A3E" stroke="#4A3326" stroke-width="3"/>
+    <circle cx="484" cy="92" r="40" fill="#F7F2E8" stroke="#4A3326" stroke-width="2"/>
+    <polygon points="484,58 494,92 484,126 474,92" fill="#A4532F"/>
+    <circle cx="484" cy="92" r="5" fill="#2B2925"/>
+  </g>
+</svg>

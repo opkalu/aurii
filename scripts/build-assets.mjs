@@ -78,25 +78,37 @@ async function optimizeSvgs() {
 }
 
 async function renderDestinationScenes() {
-  const outDir = path.join(root, 'public', 'assets', 'everyday', 'overview');
-  await fs.mkdir(outDir, { recursive: true });
-  const svgBuffer = await fs.readFile(path.join(root, 'assets-src', 'everyday-overview-hero.svg'));
+  const scenes = [
+    ['overview', 'everyday-overview-hero.svg'],
+    ['rituals', 'everyday-rituals-hero.svg'],
+    ['focus', 'everyday-focus-hero.svg'],
+    ['journal', 'everyday-journal-hero.svg'],
+    ['sleep', 'everyday-sleep-hero.svg'],
+    ['planner', 'everyday-planner-hero.svg'],
+    ['statistics', 'everyday-statistics-hero.svg'],
+  ];
 
-  for (const width of [640, 1280]) {
-    const height = Math.round((width * 9) / 16);
-    const base = sharp(svgBuffer, { density: 144 }).resize(width, height);
+  for (const [subtool, svgName] of scenes) {
+    const outDir = path.join(root, 'public', 'assets', 'everyday', subtool);
+    await fs.mkdir(outDir, { recursive: true });
+    const svgBuffer = await fs.readFile(path.join(root, 'assets-src', svgName));
 
-    const avifPath = path.join(outDir, `hero-${width}.avif`);
-    await base.clone().avif({ quality: 68, effort: 1 }).toFile(avifPath);
+    for (const width of [640, 1280]) {
+      const height = Math.round((width * 9) / 16);
+      const base = sharp(svgBuffer, { density: 144 }).resize(width, height);
 
-    const webpPath = path.join(outDir, `hero-${width}.webp`);
-    await base.clone().webp({ quality: 82 }).toFile(webpPath);
+      const avifPath = path.join(outDir, `hero-${width}.avif`);
+      await base.clone().avif({ quality: 68, effort: 1 }).toFile(avifPath);
 
-    const avifSize = (await fs.stat(avifPath)).size;
-    const webpSize = (await fs.stat(webpPath)).size;
-    console.log(
-      `Rendered everyday overview ${width}w: avif=${(avifSize / 1024).toFixed(1)} KB, webp=${(webpSize / 1024).toFixed(1)} KB`,
-    );
+      const webpPath = path.join(outDir, `hero-${width}.webp`);
+      await base.clone().webp({ quality: 82 }).toFile(webpPath);
+
+      const avifSize = (await fs.stat(avifPath)).size;
+      const webpSize = (await fs.stat(webpPath)).size;
+      console.log(
+        `Rendered everyday ${subtool} ${width}w: avif=${(avifSize / 1024).toFixed(1)} KB, webp=${(webpSize / 1024).toFixed(1)} KB`,
+      );
+    }
   }
 }
 

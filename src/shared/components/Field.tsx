@@ -4,6 +4,7 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
   type SelectHTMLAttributes,
+  type TextareaHTMLAttributes,
 } from 'react';
 import { cn } from '@/shared/lib/cn';
 
@@ -92,6 +93,36 @@ export const SelectInput = forwardRef<HTMLSelectElement, SelectInputProps>(funct
       >
         {children}
       </select>
+    </Field>
+  );
+});
+
+export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  label: string;
+  hint?: string | undefined;
+  error?: string | undefined;
+}
+
+export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
+  { label, hint, error, id, className, rows = 4, ...rest },
+  ref,
+) {
+  const autoId = useId();
+  const fieldId = id ?? autoId;
+  const describedBy = error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined;
+
+  return (
+    <Field label={label} htmlFor={fieldId} hint={hint} error={error}>
+      <textarea
+        ref={ref}
+        id={fieldId}
+        rows={rows}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
+        className={cn('auri-input', error && 'auri-input--error', className)}
+        style={{ minHeight: '96px', resize: 'vertical' }}
+        {...rest}
+      />
     </Field>
   );
 });

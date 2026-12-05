@@ -65,6 +65,60 @@
     "source": "authored-svg"
   },
   {
+    "id": "everyday.rituals.hero",
+    "path": "/assets/everyday/rituals/hero-1280.avif",
+    "sizes": [640, 1280],
+    "formats": ["avif", "webp"],
+    "alt": "An oak apothecary counter with a clay teapot, stoneware bowl, brass sand timer, and pressed botanical study",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "everyday.focus.hero",
+    "path": "/assets/everyday/focus/hero-1280.avif",
+    "sizes": [640, 1280],
+    "formats": ["avif", "webp"],
+    "alt": "A quiet study desk lit by a forest-green brass lamp beside a chronometer timer and stacked linen books",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "everyday.journal.hero",
+    "path": "/assets/everyday/journal/hero-1280.avif",
+    "sizes": [640, 1280],
+    "formats": ["avif", "webp"],
+    "alt": "An open hand-bound field journal with a pressed leaf, beeswax candle, and brass fountain pen",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "everyday.sleep.hero",
+    "path": "/assets/everyday/sleep/hero-1280.avif",
+    "sizes": [640, 1280],
+    "formats": ["avif", "webp"],
+    "alt": "A dusk bedroom window overlooking pine ridges and a crescent moon beside a quilted bench and warm lantern",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "everyday.planner.hero",
+    "path": "/assets/everyday/planner/hero-1280.avif",
+    "sizes": [640, 1280],
+    "formats": ["avif", "webp"],
+    "alt": "A linen pinboard with a weekly schedule card and pressed leaf notes above a wooden tray and brass compass",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "everyday.statistics.hero",
+    "path": "/assets/everyday/statistics/hero-1280.avif",
+    "sizes": [640, 1280],
+    "formats": ["avif", "webp"],
+    "alt": "A naturalist observation ledger showing measured bar graphs and a brass hand lens on an oak table",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
     "id": "empty.rituals",
     "path": "/assets/empty/empty-rituals.svg",
     "alt": "An empty ceramic bowl beside a fresh sage leaf sprig",
@@ -82,6 +136,34 @@
     "id": "empty.offline",
     "path": "/assets/empty/empty-offline.svg",
     "alt": "A resting cloud emblem indicating offline status",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "empty.journal",
+    "path": "/assets/empty/empty-journal.svg",
+    "alt": "An open blank journal beside a wooden pencil",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "empty.sleep",
+    "path": "/assets/empty/empty-sleep.svg",
+    "alt": "A quiet crescent moon above calm hills",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "empty.focus",
+    "path": "/assets/empty/empty-focus.svg",
+    "alt": "A resting pocket timepiece waiting to begin",
+    "status": "final",
+    "source": "authored-svg"
+  },
+  {
+    "id": "empty.statistics",
+    "path": "/assets/empty/empty-statistics.svg",
+    "alt": "Three quiet chart columns awaiting your first records",
     "status": "final",
     "source": "authored-svg"
   },

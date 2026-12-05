@@ -71,43 +71,43 @@ const routes: RouteObject[] = [
       {
         path: 'everyday/rituals',
         lazy: async () => {
-          const { EverydayPage } = await import('@/features/everyday');
-          return { Component: () => <EverydayPage activeTool="Rituals" /> };
+          const { RitualsPage } = await import('@/features/everyday/RitualsPage');
+          return { Component: RitualsPage };
         },
       },
       {
         path: 'everyday/focus',
         lazy: async () => {
-          const { EverydayPage } = await import('@/features/everyday');
-          return { Component: () => <EverydayPage activeTool="Focus" /> };
+          const { FocusPage } = await import('@/features/everyday/FocusPage');
+          return { Component: FocusPage };
         },
       },
       {
         path: 'everyday/journal',
         lazy: async () => {
-          const { EverydayPage } = await import('@/features/everyday');
-          return { Component: () => <EverydayPage activeTool="Journal" /> };
+          const { JournalPage } = await import('@/features/everyday/JournalPage');
+          return { Component: JournalPage };
         },
       },
       {
         path: 'everyday/sleep',
         lazy: async () => {
-          const { EverydayPage } = await import('@/features/everyday');
-          return { Component: () => <EverydayPage activeTool="Sleep Journal" /> };
+          const { SleepPage } = await import('@/features/everyday/SleepPage');
+          return { Component: SleepPage };
         },
       },
       {
         path: 'everyday/planner',
         lazy: async () => {
-          const { EverydayPage } = await import('@/features/everyday');
-          return { Component: () => <EverydayPage activeTool="Planner" /> };
+          const { PlannerPage } = await import('@/features/everyday/PlannerPage');
+          return { Component: PlannerPage };
         },
       },
       {
         path: 'everyday/statistics',
         lazy: async () => {
-          const { EverydayPage } = await import('@/features/everyday');
-          return { Component: () => <EverydayPage activeTool="Life Statistics" /> };
+          const { StatisticsPage } = await import('@/features/everyday/StatisticsPage');
+          return { Component: StatisticsPage };
         },
       },
       {

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F4A36"/>
+      <stop offset="55%" stop-color="#4B664F"/>
+      <stop offset="100%" stop-color="#8FA382"/>
+    </linearGradient>
+    <linearGradient id="bedQuilt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EFE6D2"/>
+      <stop offset="100%" stop-color="#D6C7A8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dusk bedroom wall -->
+  <rect width="1280" height="720" fill="#D6C7A8"/>
+
+  <!-- Window opening to twilight ridge -->
+  <rect x="260" y="48" width="760" height="390" fill="url(#duskSky)"/>
+  <!-- Crescent moon & stars -->
+  <path d="M842 132a44 44 0 1 1-42 64 36 36 0 1 0 42-64z" fill="#F7F2E8"/>
+  <circle cx="420" cy="126" r="3" fill="#F7F2E8"/>
+  <circle cx="548" cy="100" r="2.5" fill="#F7F2E8"/>
+  <circle cx="702" cy="158" r="3" fill="#F7F2E8"/>
+  <!-- Pine ridges -->
+  <path d="M260 350c180-46 330-20 490-46 110-18 190-8 270 14v120H260z" fill="#2F4A36"/>
+  <path d="M260 384c140-26 280 4 420-20 120-20 230-8 340 14v60H260z" fill="#233728"/>
+
+  <!-- Timber window frame & cross bars -->
+  <rect x="246" y="34" width="788" height="418" fill="none" stroke="#4A3326" stroke-width="28"/>
+  <rect x="632" y="48" width="16" height="390" fill="#4A3326"/>
+  <rect x="260" y="242" width="760" height="14" fill="#4A3326"/>
+
+  <!-- Cozy window bench & folded blanket -->
+  <rect x="130" y="452" width="1020" height="268" fill="#B99E79" stroke="#4A3326" stroke-width="3"/>
+  <rect x="200" y="468" width="880" height="132" rx="18" fill="url(#bedQuilt)" stroke="#4A3326" stroke-width="3"/>
+  <!-- Woven throw -->
+  <path d="M210 536c170-18 350 18 540 0 120-12 220-14 320 6v68H210z" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2.5"/>
+  <!-- Pillows -->
+  <rect x="236" y="414" width="192" height="72" rx="22" fill="#F7F2E8" stroke="#4A3326" stroke-width="3"/>
+  <rect x="444" y="422" width="176" height="64" rx="20" fill="#A4532F" stroke="#4A3326" stroke-width="3"/>
+
+  <!-- Bedside herbal tea & brass lantern (right) -->
+  <g transform="translate(894, 344)">
+    <rect x="26" y="32" width="68" height="92" rx="10" fill="#4A3326"/>
+    <rect x="38" y="44" width="44" height="66" rx="4" fill="#C08A3E"/>
+    <circle cx="60" cy="76" r="14" fill="#F7F2E8"/>
+    <path d="M40 32c0-14 40-14 40 0" fill="none" stroke="#C08A3E" stroke-width="4"/>
+  </g>
+</svg>

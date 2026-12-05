@@ -1,12 +1,15 @@
+import { Link } from 'react-router';
 import {
-  RitualIcon,
+  ChevronRightIcon,
   FocusIcon,
   JournalIcon,
-  SleepIcon,
   PlannerIcon,
+  RitualIcon,
+  SleepIcon,
   StatisticsIcon,
 } from '@/shared/icons';
-import { Link } from 'react-router';
+import { EverydayHeader } from './components/EverydayChrome';
+import { useEverydayTodaySummary } from './queries';
 
 const EVERYDAY_TOOLS = [
   { to: '/everyday/rituals', name: 'Rituals', desc: 'Gentle habit cadence without streak guilt.', icon: RitualIcon },
@@ -17,39 +20,44 @@ const EVERYDAY_TOOLS = [
   { to: '/everyday/statistics', name: 'Statistics', desc: 'Neutral summaries drawn from real records.', icon: StatisticsIcon },
 ];
 
-export function EverydayPage({ activeTool }: { activeTool?: string }) {
+export function EverydayPage() {
+  const summary = useEverydayTodaySummary();
+  const completedRitualsCount = summary.scheduledTodayRituals.filter((r) =>
+    summary.todayCompletedRitualIds.has(r.id),
+  ).length;
+  const openTasksCount = summary.todayTasks.filter((t) => !t.completed).length;
+
   return (
     <div style={{ display: 'grid', gap: 'var(--space-6)' }}>
-      <header style={{ display: 'grid', gap: 'var(--space-2)' }}>
-        <span className="auri-pillar-tag auri-pillar-tag--everyday" style={{ justifySelf: 'start' }}>
-          Everyday
-        </span>
-        <h1 className="auri-heading-xl">{activeTool ?? 'Everyday'}</h1>
-        <p className="auri-text-muted" style={{ margin: 0 }}>
-          Personal tools built to stand on their own. Full module functionality unlocks in Phase 3.
-        </p>
-      </header>
+      <EverydayHeader
+        subtool="overview"
+        title="Everyday"
+        subtitle="Personal tools built to stand on their own, grounded in your local day."
+        heroAlt="A wooden windowsill at morning with a stoneware tea mug, potted herb plant, brass desk clock, and open linen notebook"
+      />
 
-      <div className="auri-hero-frame">
-        <picture>
-          <source
-            type="image/avif"
-            srcSet="/assets/everyday/overview/hero-640.avif 640w, /assets/everyday/overview/hero-1280.avif 1280w"
-            sizes="(max-width: 1023px) 100vw, 80vw"
-          />
-          <source
-            type="image/webp"
-            srcSet="/assets/everyday/overview/hero-640.webp 640w, /assets/everyday/overview/hero-1280.webp 1280w"
-            sizes="(max-width: 1023px) 100vw, 80vw"
-          />
-          <img
-            src="/assets/everyday/overview/hero-1280.webp"
-            alt="A wooden windowsill at morning with a stoneware tea mug, potted herb plant, brass desk clock, and open linen notebook"
-            width={1280}
-            height={720}
-          />
-        </picture>
-      </div>
+      <section aria-label="Today's snapshot" className="auri-stat-grid">
+        <Link to="/everyday/rituals" className="auri-stat-card">
+          <span className="auri-text-muted" style={{ fontSize: 'var(--text-xs)' }}>
+            Rituals today
+          </span>
+          <strong className="auri-heading-lg auri-tabular">
+            {completedRitualsCount} / {summary.scheduledTodayRituals.length}
+          </strong>
+        </Link>
+        <Link to="/everyday/focus" className="auri-stat-card">
+          <span className="auri-text-muted" style={{ fontSize: 'var(--text-xs)' }}>
+            Focus minutes today
+          </span>
+          <strong className="auri-heading-lg auri-tabular">{summary.todayFocusMinutes}m</strong>
+        </Link>
+        <Link to="/everyday/planner" className="auri-stat-card">
+          <span className="auri-text-muted" style={{ fontSize: 'var(--text-xs)' }}>
+            Open tasks for today
+          </span>
+          <strong className="auri-heading-lg auri-tabular">{openTasksCount}</strong>
+        </Link>
+      </section>
 
       <section aria-label="Everyday tools" style={{ display: 'grid', gap: 'var(--space-2)' }}>
         {EVERYDAY_TOOLS.map((tool) => {
@@ -62,17 +70,21 @@ export function EverydayPage({ activeTool }: { activeTool?: string }) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
+                justifyContent: 'space-between',
                 gap: 'var(--space-4)',
                 padding: 'var(--space-4)',
               }}
             >
-              <Icon size={22} />
-              <div>
-                <div style={{ fontWeight: 600 }}>{tool.name}</div>
-                <div className="auri-text-muted" style={{ fontSize: 'var(--text-sm)' }}>
-                  {tool.desc}
+              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-4)' }}>
+                <Icon size={22} />
+                <div>
+                  <div style={{ fontWeight: 600 }}>{tool.name}</div>
+                  <div className="auri-text-muted" style={{ fontSize: 'var(--text-sm)' }}>
+                    {tool.desc}
+                  </div>
                 </div>
               </div>
+              <ChevronRightIcon size={18} />
             </Link>
           );
         })}

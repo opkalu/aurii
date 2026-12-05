@@ -15,7 +15,16 @@
 - **RPCs & Triggers**: `handle_new_user()`, `update_username(text)`, `lookup_public_profile(text)`, `export_my_data()`.
 - **Storage**: `avatars` bucket (2 MB limit, PNG/JPEG/WebP/AVIF) with folder-scoped owner RLS (`(storage.foldername(name))[1] = auth.uid()::text`).
 
-## Planned Entities & RLS Approach (Phases 3–6)
+### `0002_everyday.sql` (Phase 3)
+- **`public.rituals`**: `id`, `user_id` (FK `profiles` cascade), `title`, `notes`, `cadence` (`daily` / `weekdays` / `weekends` / `custom`), `days_of_week` (`smallint[]` 0–6), `time_of_day` (`morning` / `afternoon` / `evening` / `anytime`), `archived`, `sort_order`.
+- **`public.ritual_completions`**: `id`, `user_id`, `ritual_id` (FK `rituals` cascade), `completed_on` (local `date`), `note`, unique `(ritual_id, completed_on)`.
+- **`public.focus_sessions`**: `id`, `user_id`, `mode` (`focus` / `short_break` / `long_break` / `custom`), `label`, `planned_seconds`, `actual_seconds`, `soundscape`, `completed_on`, `started_at`, `ended_at`, `completed`.
+- **`public.journal_entries`**: `id`, `user_id`, `entry_date` (local `date`), `title`, `content`, `mood`, `tags` (`text[]`, max 8).
+- **`public.sleep_logs`**: `id`, `user_id`, `night_of` (local `date`), `bedtime_at`, `wake_at`, `duration_minutes`, `quality` (`1–5`), `rested_feeling`, `notes`, unique `(user_id, night_of)`.
+- **`public.tasks`**: `id`, `user_id`, `title`, `notes`, `due_on`, `recurrence` (`none` / `daily` / `weekdays` / `weekly`), `priority` (`low` / `normal` / `high`), `completed`, `completed_on`, `completed_at`.
+- **RLS & Export**: Strict owner-only CRUD (`user_id = auth.uid()`) on all six Everyday tables (`ritual_completions` also checks `ritual_id` ownership); `export_my_data()` updated to include all Everyday records.
+
+## Planned Entities & RLS Approach (Phases 4–6)
 | Domain | Tables | RLS Model |
 |---|---|---|
 | Companion | `companion_forms`, `accessories`, `sanctuary_environments`, `sanctuary_items`, `memory_definitions` | Authenticated read-only definitions |

@@ -2,6 +2,8 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { describe, expect, it, vi, beforeEach } from 'vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { AuthProvider } from '@/features/auth';
+import * as EverydayFeature from '@/features/everyday';
 import { HomePage } from '../HomePage';
 import * as ProfileFeature from '@/features/profile';
 import { DEFAULT_HOME_LAYOUT } from '@/shared/validation/identity';
@@ -12,9 +14,11 @@ function renderHome() {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={qc}>
-      <MemoryRouter>
-        <HomePage />
-      </MemoryRouter>
+      <AuthProvider>
+        <MemoryRouter>
+          <HomePage />
+        </MemoryRouter>
+      </AuthProvider>
     </QueryClientProvider>,
   );
 }
@@ -64,6 +68,25 @@ describe('HomePage', () => {
       mutateAsync: mockMutateAsync,
       isPending: false,
     } as unknown as ReturnType<typeof ProfileFeature.useUpdateHomeLayoutMutation>);
+
+    vi.spyOn(EverydayFeature, 'useEverydayTodaySummary').mockReturnValue({
+      todayYmd: '2026-12-05',
+      scheduledTodayRituals: [],
+      todayCompletedRitualIds: new Set<string>(),
+      todayFocusMinutes: 0,
+      todayTasks: [],
+      isLoading: false,
+      error: null,
+      refetchAll: vi.fn(),
+    });
+
+    vi.spyOn(EverydayFeature, 'useToggleRitualCompletionMutation').mockReturnValue({
+      mutateAsync: vi.fn(),
+    } as unknown as ReturnType<typeof EverydayFeature.useToggleRitualCompletionMutation>);
+
+    vi.spyOn(EverydayFeature, 'useToggleTaskCompletionMutation').mockReturnValue({
+      mutateAsync: vi.fn(),
+    } as unknown as ReturnType<typeof EverydayFeature.useToggleTaskCompletionMutation>);
   });
 
   it('renders honest empty states with zero fake data and omits empty memories', () => {

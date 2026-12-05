@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="ritualWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F2E8"/>
+      <stop offset="60%" stop-color="#EFE6D2"/>
+      <stop offset="100%" stop-color="#E6D9BC"/>
+    </linearGradient>
+    <linearGradient id="ritualShelf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C3AC88"/>
+      <stop offset="100%" stop-color="#8D6E4E"/>
+    </linearGradient>
+    <linearGradient id="ritualCeramic" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#F7F2E8"/>
+      <stop offset="65%" stop-color="#E6D9BC"/>
+      <stop offset="100%" stop-color="#B9AA92"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#ritualWall)"/>
+  <!-- Soft morning sun patch -->
+  <polygon points="80,0 560,0 960,720 320,720" fill="#F7F2E8" opacity="0.55"/>
+
+  <!-- Botanical wall hanging -->
+  <g transform="translate(170, 86)">
+    <rect x="0" y="0" width="230" height="296" rx="8" fill="#EFE6D2" stroke="#4A3326" stroke-width="4"/>
+    <rect x="16" y="16" width="198" height="264" fill="#F7F2E8" stroke="#D6C7A8" stroke-width="2"/>
+    <path d="M115 248V74" fill="none" stroke="#2F4A36" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M115 206c-34-8-52-24-48-42 26 2 44 18 48 42z" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M115 186c34-10 52-26 48-44-26 2-44 18-48 44z" fill="#8FA382" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M115 138c-30-10-46-24-40-40 22 4 38 18 40 40z" fill="#8FA382" stroke="#2F4A36" stroke-width="2"/>
+    <path d="M115 120c28-10 44-24 38-40-22 4-36 18-38 40z" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2"/>
+    <circle cx="115" cy="64" r="10" fill="#C08A3E" stroke="#4A3326" stroke-width="2"/>
+  </g>
+
+  <!-- Hanging herb bundle (right) -->
+  <g transform="translate(1010, 74)">
+    <path d="M54 0v40" stroke="#4A3326" stroke-width="3"/>
+    <path d="M54 40c-22 42-34 94-30 144M54 40c0 54 2 106 8 156M54 40c24 44 36 96 30 142" fill="none" stroke="#2F4A36" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="32" cy="116" rx="14" ry="8" transform="rotate(-24 32 116)" fill="#8FA382" stroke="#2F4A36" stroke-width="2"/>
+    <ellipse cx="76" cy="128" rx="14" ry="8" transform="rotate(24 76 128)" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2"/>
+    <ellipse cx="42" cy="166" rx="15" ry="8" transform="rotate(-14 42 166)" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2"/>
+    <rect x="44" y="36" width="20" height="10" rx="3" fill="#A4532F" stroke="#4A3326" stroke-width="2"/>
+  </g>
+
+  <!-- Oak counter table -->
+  <polygon points="40,468 1240,468 1280,664 0,664" fill="url(#ritualShelf)"/>
+  <rect x="0" y="664" width="1280" height="56" fill="#4A3326"/>
+
+  <!-- Woven linen runner -->
+  <polygon points="360,478 960,478 1030,664 290,664" fill="#F7F2E8" stroke="#D6C7A8" stroke-width="2"/>
+  <path d="M352 512h616M332 628h656" stroke="#A4532F" stroke-width="3" opacity="0.45"/>
+
+  <!-- Clay teapot (left-center) -->
+  <g transform="translate(402, 340)">
+    <ellipse cx="96" cy="204" rx="84" ry="16" fill="#4A3326" opacity="0.2"/>
+    <path d="M150 112c38-8 56 14 50 44-4 22-24 34-52 30" fill="none" stroke="#A4532F" stroke-width="14" stroke-linecap="round"/>
+    <path d="M150 112c38-8 56 14 50 44-4 22-24 34-52 30" fill="none" stroke="#4A3326" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M34 128c-34-10-46-32-38-46 14 6 26 22 44 26z" fill="#A4532F" stroke="#4A3326" stroke-width="2.5"/>
+    <ellipse cx="94" cy="142" rx="68" ry="60" fill="#A4532F" stroke="#4A3326" stroke-width="3"/>
+    <ellipse cx="94" cy="84" rx="40" ry="12" fill="#C08A3E" stroke="#4A3326" stroke-width="2.5"/>
+    <circle cx="94" cy="70" r="10" fill="#4A3326"/>
+  </g>
+
+  <!-- Stoneware ritual bowl & whisk (center) -->
+  <g transform="translate(650, 410)">
+    <ellipse cx="92" cy="144" rx="74" ry="15" fill="#4A3326" opacity="0.2"/>
+    <path d="M20 62h144c-8 46-28 74-72 74s-64-28-72-74z" fill="url(#ritualCeramic)" stroke="#4A3326" stroke-width="3"/>
+    <ellipse cx="92" cy="62" rx="72" ry="16" fill="#F7F2E8" stroke="#4A3326" stroke-width="3"/>
+    <ellipse cx="92" cy="65" rx="60" ry="11" fill="#8FA382"/>
+    <path d="M74 44c-8-14 6-26-2-40M106 40c-6-14 8-24 2-38" fill="none" stroke="#F7F2E8" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- Brass sand timer & brass tray (right) -->
+  <g transform="translate(910, 384)">
+    <ellipse cx="78" cy="166" rx="72" ry="14" fill="#4A3326" opacity="0.2"/>
+    <ellipse cx="78" cy="158" rx="68" ry="12" fill="#C08A3E" stroke="#4A3326" stroke-width="2.5"/>
+    <rect x="44" y="38" width="68" height="10" rx="4" fill="#C08A3E" stroke="#4A3326" stroke-width="2.5"/>
+    <rect x="44" y="142" width="68" height="10" rx="4" fill="#C08A3E" stroke="#4A3326" stroke-width="2.5"/>
+    <path d="M54 48c0 28 24 38 24 46s-24 18-24 48h48c0-30-24-40-24-48s24-18 24-46z" fill="#F7F2E8" fill-opacity="0.72" stroke="#4A3326" stroke-width="2.5"/>
+    <path d="M58 140c6-16 34-16 40 0z" fill="#D6C7A8"/>
+    <line x1="48" y1="48" x2="48" y2="142" stroke="#4A3326" stroke-width="3"/>
+    <line x1="108" y1="48" x2="108" y2="142" stroke="#4A3326" stroke-width="3"/>
+  </g>
+</svg>

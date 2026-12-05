@@ -1,6 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import {
+  useEverydayTodaySummary,
+  useToggleRitualCompletionMutation,
+  useToggleTaskCompletionMutation,
+} from '@/features/everyday';
+import {
   useProfileQuery,
   useUpdateHomeLayoutMutation,
   useUserSettingsQuery,
@@ -15,10 +20,12 @@ import {
 import {
   ArrowDownIcon,
   ArrowUpIcon,
+  CheckIcon,
   FocusIcon,
   PlayIcon,
   SettingsIcon,
 } from '@/shared/icons';
+import { cn } from '@/shared/lib/cn';
 import {
   DEFAULT_HOME_LAYOUT,
   type HomeLayoutConfig,
@@ -53,15 +60,17 @@ export function HomePage() {
   const profileQuery = useProfileQuery();
   const settingsQuery = useUserSettingsQuery();
   const updateHomeLayout = useUpdateHomeLayoutMutation();
+  const everydaySummary = useEverydayTodaySummary();
+  const toggleRitual = useToggleRitualCompletionMutation();
+  const toggleTask = useToggleTaskCompletionMutation();
   const [customizeOpen, setCustomizeOpen] = useState(false);
   const [layoutError, setLayoutError] = useState<string | null>(null);
 
   const layout: HomeLayoutConfig = settingsQuery.data?.home_layout ?? DEFAULT_HOME_LAYOUT;
   const hiddenSet = new Set(layout.hidden);
 
-  // Real data counts (Phase 2 has no everyday rows or memories yet)
-  const ritualCount = 0;
-  const focusMinutes = 0;
+  const ritualCount = everydaySummary.scheduledTodayRituals.length;
+  const focusMinutes = everydaySummary.todayFocusMinutes;
 
   const isLoading = profileQuery.isLoading || settingsQuery.isLoading;
   const queryError = profileQuery.error ?? settingsQuery.error;
@@ -94,6 +103,7 @@ export function HomePage() {
     if (hiddenSet.has(id)) return null;
 
     if (id === 'rituals') {
+      const rituals = everydaySummary.scheduledTodayRituals;
       return (
         <section key="rituals" className="auri-surface" style={{ padding: 'var(--space-6)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-2)' }}>
@@ -102,22 +112,52 @@ export function HomePage() {
               View all
             </Link>
           </div>
-          <EmptyState
-            imageSrc="/assets/empty/empty-rituals.svg"
-            imageAlt="An empty ceramic bowl beside a fresh sage leaf sprig"
-            title="No rituals yet"
-            description="Add a daily habit or gentle cadence when you are ready."
-            action={
-              <Link to="/everyday/rituals" className="auri-btn auri-btn-secondary">
-                Add your first ritual
-              </Link>
-            }
-          />
+          {rituals.length === 0 ? (
+            <EmptyState
+              imageSrc="/assets/empty/empty-rituals.svg"
+              imageAlt="An empty ceramic bowl beside a fresh sage leaf sprig"
+              title="No rituals yet"
+              description="Add a daily habit or gentle cadence when you are ready."
+              action={
+                <Link to="/everyday/rituals" className="auri-btn auri-btn-secondary">
+                  Add your first ritual
+                </Link>
+              }
+            />
+          ) : (
+            <div className="auri-row-list">
+              {rituals.slice(0, 5).map((ritual) => {
+                const done = everydaySummary.todayCompletedRitualIds.has(ritual.id);
+                return (
+                  <div key={ritual.id} className="auri-row-item">
+                    <span style={{ fontWeight: 500, opacity: done ? 0.72 : 1 }}>{ritual.title}</span>
+                    <button
+                      type="button"
+                      className={cn('auri-btn', done ? 'auri-btn-primary' : 'auri-btn-secondary')}
+                      aria-pressed={done}
+                      aria-label={done ? `Mark ${ritual.title} not done` : `Complete ${ritual.title}`}
+                      onClick={() => {
+                        void toggleRitual.mutateAsync({
+                          ritualId: ritual.id,
+                          completedOn: everydaySummary.todayYmd,
+                          currentlyCompleted: done,
+                        });
+                      }}
+                      style={{ minHeight: '36px', padding: '0 var(--space-3)' }}
+                    >
+                      <CheckIcon size={16} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </section>
       );
     }
 
     if (id === 'tasks') {
+      const tasks = everydaySummary.todayTasks;
       return (
         <section key="tasks" className="auri-surface" style={{ padding: 'var(--space-6)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-2)' }}>
@@ -126,17 +166,47 @@ export function HomePage() {
               Planner
             </Link>
           </div>
-          <EmptyState
-            imageSrc="/assets/empty/empty-tasks.svg"
-            imageAlt="A clean planning sheet waiting for today's tasks"
-            title="Nothing planned for today"
-            description="Your day starts clear. Add tasks inside Planner whenever needed."
-            action={
-              <Link to="/everyday/planner" className="auri-btn auri-btn-secondary">
-                Open planner
-              </Link>
-            }
-          />
+          {tasks.length === 0 ? (
+            <EmptyState
+              imageSrc="/assets/empty/empty-tasks.svg"
+              imageAlt="A clean planning sheet waiting for today's tasks"
+              title="Nothing planned for today"
+              description="Your day starts clear. Add tasks inside Planner whenever needed."
+              action={
+                <Link to="/everyday/planner" className="auri-btn auri-btn-secondary">
+                  Open planner
+                </Link>
+              }
+            />
+          ) : (
+            <div className="auri-row-list">
+              {tasks.slice(0, 5).map((task) => (
+                <div key={task.id} className="auri-row-item">
+                  <span
+                    style={{
+                      fontWeight: 500,
+                      textDecoration: task.completed ? 'line-through' : 'none',
+                      opacity: task.completed ? 0.72 : 1,
+                    }}
+                  >
+                    {task.title}
+                  </span>
+                  <button
+                    type="button"
+                    className={cn('auri-btn', task.completed ? 'auri-btn-primary' : 'auri-btn-secondary')}
+                    aria-pressed={task.completed}
+                    aria-label={task.completed ? `Reopen ${task.title}` : `Complete ${task.title}`}
+                    onClick={() => {
+                      void toggleTask.mutateAsync(task);
+                    }}
+                    style={{ minHeight: '36px', padding: '0 var(--space-3)' }}
+                  >
+                    <CheckIcon size={16} />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       );
     }
@@ -159,8 +229,10 @@ export function HomePage() {
             <FocusIcon size={22} />
             <div>
               <h2 className="auri-heading-md">Focus session</h2>
-              <p className="auri-text-muted" style={{ margin: '2px 0 0', fontSize: 'var(--text-sm)' }}>
-                Start a quiet 25-minute timer with optional ambient sound.
+              <p className="auri-text-muted auri-tabular" style={{ margin: '2px 0 0', fontSize: 'var(--text-sm)' }}>
+                {focusMinutes > 0
+                  ? `${String(focusMinutes)} minutes logged today. Ready for another quiet block?`
+                  : 'Start a quiet 25-minute timer with optional ambient sound.'}
               </p>
             </div>
           </div>

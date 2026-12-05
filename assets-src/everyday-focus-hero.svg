@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="focusWall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6D9BC"/>
+      <stop offset="100%" stop-color="#D6C7A8"/>
+    </linearGradient>
+    <radialGradient id="lampGlow" cx="0.32" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#F7F2E8" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#C08A3E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C08A3E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="deskTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B99E79"/>
+      <stop offset="100%" stop-color="#7A5B44"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#focusWall)"/>
+  <!-- Warm study glow -->
+  <rect width="1280" height="720" fill="url(#lampGlow)"/>
+
+  <!-- Wooden study desk -->
+  <polygon points="36,466 1244,466 1280,668 0,668" fill="url(#deskTop)"/>
+  <rect x="0" y="668" width="1280" height="52" fill="#4A3326"/>
+
+  <!-- Brass and forest green study lamp (left) -->
+  <g transform="translate(150, 128)">
+    <ellipse cx="122" cy="396" rx="92" ry="18" fill="#4A3326" opacity="0.24"/>
+    <ellipse cx="106" cy="390" rx="74" ry="16" fill="#C08A3E" stroke="#4A3326" stroke-width="3"/>
+    <path d="M106 382V172c0-42 36-62 82-56" fill="none" stroke="#C08A3E" stroke-width="14" stroke-linecap="round"/>
+    <path d="M106 382V172c0-42 36-62 82-56" fill="none" stroke="#4A3326" stroke-width="3" stroke-linecap="round"/>
+    <!-- Shade -->
+    <path d="M142 124h128l24 66H118z" fill="#2F4A36" stroke="#2B2925" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="206" cy="190" rx="88" ry="14" fill="#F7F2E8" stroke="#2B2925" stroke-width="2.5"/>
+  </g>
+
+  <!-- Large brass study chronometer / timer (center) -->
+  <g transform="translate(510, 236)">
+    <ellipse cx="130" cy="300" rx="116" ry="20" fill="#4A3326" opacity="0.24"/>
+    <path d="M70 264l-16 32h28l12-24M190 264l16 32h-28l-12-24" fill="#4A3326"/>
+    <circle cx="130" cy="156" r="122" fill="#4A3326"/>
+    <circle cx="130" cy="156" r="110" fill="#C08A3E" stroke="#2B2925" stroke-width="3"/>
+    <circle cx="130" cy="156" r="92" fill="#F7F2E8" stroke="#4A3326" stroke-width="2.5"/>
+    <!-- 25-minute focus arc -->
+    <path d="M130 78a78 78 0 0 1 67 117" fill="none" stroke="#5E6B3A" stroke-width="12" stroke-linecap="round" opacity="0.75"/>
+    <!-- Hands -->
+    <line x1="130" y1="156" x2="130" y2="90" stroke="#2B2925" stroke-width="5" stroke-linecap="round"/>
+    <line x1="130" y1="156" x2="180" y2="184" stroke="#A4532F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="130" cy="156" r="8" fill="#4A3326"/>
+    <rect x="114" y="14" width="32" height="18" rx="6" fill="#C08A3E" stroke="#4A3326" stroke-width="2.5"/>
+  </g>
+
+  <!-- Stacked books & teacup (right) -->
+  <g transform="translate(860, 386)">
+    <ellipse cx="146" cy="182" rx="126" ry="18" fill="#4A3326" opacity="0.22"/>
+    <rect x="20" y="128" width="248" height="44" rx="6" fill="#5E6B3A" stroke="#2F4A36" stroke-width="2.5"/>
+    <rect x="34" y="92" width="220" height="36" rx="6" fill="#A4532F" stroke="#4A3326" stroke-width="2.5"/>
+    <rect x="44" y="102" width="188" height="16" rx="3" fill="#EFE6D2" opacity="0.8"/>
+    <!-- Small mug on top -->
+    <path d="M104 20h72l-6 66c-2 8-14 12-30 12s-28-4-30-12z" fill="#F7F2E8" stroke="#4A3326" stroke-width="2.5"/>
+    <ellipse cx="140" cy="20" rx="36" ry="9" fill="#EFE6D2" stroke="#4A3326" stroke-width="2.5"/>
+    <ellipse cx="140" cy="22" rx="28" ry="6" fill="#7A5B44"/>
+  </g>
+</svg>

@@ -39,12 +39,13 @@ Calculated directly from sRGB relative luminance against Section 4.1 hex values:
 |---|---|---|---|
 | Brand | Wordmark, symbol mark, favicon, maskable 192/512, Apple touch, monochrome icon | SVG + PNG | Complete (Phase 1) |
 | Destination benchmark | Everyday morning windowsill (`everyday.overview.hero`) | Authored SVG -> AVIF & WebP (`640w`, `1280w`) | Complete (Phase 1) |
-| Remaining destination scenes | Companion, Rituals, Focus, Journal, Sleep, Planner, Statistics, Play, Chess, Card table | Authored SVG -> AVIF & WebP | Not started (Phases 3–6) |
+| Everyday sub-tool scenes | Rituals, Focus, Journal, Sleep, Planner, Statistics | Authored SVG -> AVIF & WebP (`640w`, `1280w`) | Complete (Phase 3) |
+| Remaining destination scenes | Companion, Play, Chess, Card table | Authored SVG -> AVIF & WebP | Not started (Phases 4–6) |
 | Nyri design sheet | Front, 3/4, 7 expressions, anchor points, 48/96/160px scale tests | Layered SVG | Complete (Phase 1) |
 | Nyri runtime & accessories | Modular renderer + 12+ accessories | Layered SVG | Not started (Phase 4) |
 | Sanctuary | 3 environments + 24+ placement items | Layered SVG | Not started (Phase 4) |
 | Memories & Achievements | 10+ memory vignettes, 20+ category badges | SVG | Not started (Phases 4–5) |
 | Play art | Original Chess set & boards, card back/faces/table, 3 minigames | SVG | Not started (Phase 6) |
-| Empty states & Avatars | 3 empty-state spots (`empty-rituals`, `empty-tasks`, `empty-offline`), 12 default SVG avatars | SVG | Partial (Phase 2 avatars + 3 empty states Complete; remaining 5+ empty states in Phases 3–6) |
+| Empty states & Avatars | 7 empty-state spots (`rituals`, `tasks`, `offline`, `journal`, `sleep`, `focus`, `statistics`), 12 default SVG avatars | SVG | Partial (Phase 2–3 Complete; remaining Play/Companion empty states in Phases 4–6) |
 | Custom icons (`src/shared/icons/`) | 38 icons (5 nav outlined+filled + 33 Everyday/UI) | React SVG components | Partial (38 icons Complete; remaining Play/Companion icons added as features land) |
-| Audio | Procedural Web Audio soundscapes & UI cues | Web Audio API | Not started (Phases 3–6) |
+| Audio | Procedural Web Audio soundscapes (`rain`, `forest`, `hearth`, `river`) & Focus chime | Web Audio API | Partial (Phase 3 Everyday Complete; Companion/Play audio in Phases 4–6) |
